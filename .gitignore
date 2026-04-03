@@ -1,0 +1,13 @@
+# Variáveis de ambiente (Onde está sua senha "root123")
+.env
+
+# Dependências do projeto (Pasta pesada com as bibliotecas)
+node_modules/
+
+# Arquivos compilados (Resultado do comando 'npm run build')
+dist/
+
+# Logs de erro e arquivos do sistema
+npm-debug.log*
+.DS_Store
+Thumbs.db
