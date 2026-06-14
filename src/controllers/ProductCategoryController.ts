@@ -3,6 +3,8 @@ import type { Request, Response } from "express";
 import { AppDataSource } from "../data-source.js";
 import { ProductCategory } from "../entity/ProductCategory.js";
 import { PaginationService } from "../services/PaginationService.js";
+import * as yup from "yup";
+import { Not } from "typeorm"; // <-- Importante para a validação do PUT!
 
 const router = express.Router();
 
@@ -10,10 +12,32 @@ const router = express.Router();
 router.post("/categoriaproduto", async (req: Request, res: Response) => {
   try {
     const data = req.body;
+
+    const schema = yup.object().shape({
+      name: yup
+        .string()
+        .trim()
+        .required("O campo nome é obrigatório!")
+        .min(3, "O campo nome deve conter no mínimo 3 caracteres!"),
+    });
+
+    await schema.validate(req.body, { abortEarly: false });
+
     const productCategoryRepository =
       AppDataSource.getRepository(ProductCategory);
-    const newProductCategory = productCategoryRepository.create(data);
 
+    // REGRA DE DUPLICIDADE: Procura se já existe uma categoria com este mesmo nome
+    const existingCategory = await productCategoryRepository.findOne({
+      where: { name: data.name },
+    });
+
+    if (existingCategory) {
+      return res.status(400).json({
+        mensagem: "Já existe uma categoria cadastrada com este nome!",
+      });
+    }
+
+    const newProductCategory = productCategoryRepository.create(data);
     await productCategoryRepository.save(newProductCategory);
 
     res.status(201).json({
@@ -21,6 +45,10 @@ router.post("/categoriaproduto", async (req: Request, res: Response) => {
       productCategory: newProductCategory,
     });
   } catch (error) {
+    if (error instanceof yup.ValidationError) {
+      return res.status(400).json({ mensagem: error.errors });
+    }
+
     console.error("Erro ao cadastrar categoria:", error);
     res
       .status(500)
@@ -36,7 +64,6 @@ router.get("/categoriaproduto", async (req: Request, res: Response) => {
     const page = Number(req.query.page) || 1;
     const limite = Number(req.query.limite) || 10;
 
-    // O PaginationService já faz a busca, não precisa do .find() antes
     const result = await PaginationService.paginate(
       productCategoryRepository,
       page,
@@ -77,6 +104,17 @@ router.put("/categoriaproduto/:id", async (req: Request, res: Response) => {
   try {
     const id = Number(req.params.id);
     const data = req.body;
+
+    const schema = yup.object().shape({
+      name: yup
+        .string()
+        .trim()
+        .required("O campo nome é obrigatório!")
+        .min(3, "O campo nome deve conter no mínimo 3 caracteres!"),
+    });
+
+    await schema.validate(req.body, { abortEarly: false });
+
     const productCategoryRepository =
       AppDataSource.getRepository(ProductCategory);
     const productCategory = await productCategoryRepository.findOneBy({ id });
@@ -87,6 +125,20 @@ router.put("/categoriaproduto/:id", async (req: Request, res: Response) => {
         .json({ mensagem: "Categoria do produto não encontrada!" });
     }
 
+    // REGRA DE DUPLICIDADE: Procura se OUTRA categoria já usa esse nome (ignorando o ID atual)
+    const existingCategory = await productCategoryRepository.findOne({
+      where: {
+        name: data.name,
+        id: Not(id),
+      },
+    });
+
+    if (existingCategory) {
+      return res.status(400).json({
+        mensagem: "Já existe outra categoria cadastrada com este nome!",
+      });
+    }
+
     productCategoryRepository.merge(productCategory, data);
     const update = await productCategoryRepository.save(productCategory);
 
@@ -95,11 +147,15 @@ router.put("/categoriaproduto/:id", async (req: Request, res: Response) => {
       productCategory: update,
     });
   } catch (error) {
+    if (error instanceof yup.ValidationError) {
+      return res.status(400).json({ mensagem: error.errors });
+    }
+
     res.status(500).json({ mensagem: "Erro ao atualizar categoria!" });
   }
 });
 
-// --- 5. DELETAR (CORRIGIDO) ---
+// --- 5. DELETAR ---
 router.delete("/categoriaproduto/:id", async (req: Request, res: Response) => {
   try {
     const id = Number(req.params.id);
@@ -113,7 +169,6 @@ router.delete("/categoriaproduto/:id", async (req: Request, res: Response) => {
         .json({ mensagem: "Categoria do produto não encontrada!" });
     }
 
-    // AQUI ESTAVA O ERRO: Mudamos de merge() para remove()
     await productCategoryRepository.remove(productCategory);
 
     res.status(200).json({

@@ -3,18 +3,27 @@ import dotenv from "dotenv";
 import { AppDataSource } from "./data-source.js";
 
 // 1. Importar os Controllers
+import AuthController from "./controllers/AuthController.js";
 import SituationController from "./controllers/SituationController.js";
 import UserController from "./controllers/UserController.js";
 import ProductController from "./controllers/ProductController.js";
 import ProductCategoryController from "./controllers/ProductCategoryController.js";
 import ProductSituationController from "./controllers/ProductSituationControlller.js";
+import TesteConectionController from "./controllers/TesteConectionController copy.js";
+import cors from "cors";
 
 dotenv.config();
 
 const app = express();
 app.use(express.json());
+app.set("json spaces", 2);
+
+//criar o mididleware de CORS
+app.use(cors());
 
 // 2. Definir as Rotas
+app.use("/", TesteConectionController);
+app.use("/", AuthController);
 app.use("/", SituationController);
 app.use("/", UserController);
 app.use("/", ProductController);

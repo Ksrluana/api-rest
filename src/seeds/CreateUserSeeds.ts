@@ -42,11 +42,13 @@ export default class CreateUserSeeds {
       {
         name: "Everaldo silva",
         email: "everaldo@email.com",
+        password: "123456",
         situation: ativo,
       },
       {
         name: "Helena sousa",
         email: "helena@email.com",
+        password: "123456",
         situation: inativo,
       },
     ]);

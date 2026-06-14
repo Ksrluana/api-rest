@@ -12,7 +12,7 @@ export class PaginationService {
     page: number,
     limit: number,
     order: any,
-    relations: string[] = [],
+    relations: string[],
   ) {
     const skip = (page - 1) * limit;
 

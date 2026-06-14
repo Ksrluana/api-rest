@@ -9,15 +9,15 @@ export class Situation {
   @Column({ unique: true })
   nameSituation!: string;
 
-  @Column({ type: "timestamp", default: () => "CURRENT_TIMESTAMP" })
-  createdAt!: Date;
+  // @Column({ type: "timestamp", default: () => "CURRENT_TIMESTAMP" })
+  // createAt!: Date;
 
-  @Column({
-    type: "timestamp",
-    default: () => "CURRENT_TIMESTAMP",
-    onUpdate: "CURRENT_TIMESTAMP",
-  })
-  updatedAt!: Date;
+  //  @Column({
+  //    type: "timestamp",
+  //    default: () => "CURRENT_TIMESTAMP",
+  //    onUpdate: "CURRENT_TIMESTAMP",
+  //  })
+  //  updateAt!: Date;
 
   @OneToMany("User", (user: User) => user.situation)
   users!: User[];

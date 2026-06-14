@@ -115,7 +115,7 @@ Instalar as variaveis de ambiente:
 
 --> criar o arquivo .env e configurar as informações do banco.
 --> no arquivo index.ts fazer as importações do env.
---> atualizar as rotas das portas no data-sour  ces.
+--> atualizar as rotas das portas no data-sour ces.
 
 # PASSO 18
 
@@ -126,3 +126,23 @@ npx typeorm migration:create src/migration/CreateUsersTable
 npx typeorm migration:run -d dist/data-source.js
 
 node dist/run-seeds.js
+
+# PASSO 19
+
+--> vamos vincular um validador de formulários
+
+- npm i yup
+
+--> vamos vincular ao código TypeScript
+
+---
+
+| const schema = yup.object().shape({
+| nameSituation: yup
+| .string()
+| .required("O campo nome é obrigatório!")
+| .min(3, "O campo nome deve conter no mínimo 3 caracteres!"),
+| });
+| await schema.validate(req.body, { abortEarly: false });
+
+---

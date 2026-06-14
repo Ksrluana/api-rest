@@ -25,8 +25,8 @@ export const AppDataSource = new DataSource({
   username: process.env.DB_USERNAME || "root",
   password: process.env.DB_PASSWORD || "root123",
   database: process.env.DB_DATABASE || "nodeapi",
-  synchronize: true, // Deixe true para ele criar a tabela no MySQL agora!
-  logging: true,
+  synchronize: false, // Deixe true para ele criar a tabela no MySQL agora!
+  logging: false,
 
   // Agora o __dirname vai funcionar porque nós criamos ele ali em cima
   entities: [join(__dirname, "entity", "*.{ts,js}")],
