@@ -1,148 +1,279 @@
-# PASSO 1
+# API REST
 
---> Instalar o node.js na versao 22 ou superior;
+Projeto acadêmico de uma API REST para gerenciamento de usuários, produtos, categorias e situações de produtos.
 
-# PASSO 2
+A aplicação foi implementada individualmente como exercício de aprendizagem, acompanhando as videoaulas e orientações do professor Adriano Rodrigues Baião.
 
---> Criar o arquivo package - comando: npm init
+> Este é um projeto acadêmico guiado. A estrutura, as funcionalidades e as etapas de implementação seguiram o conteúdo apresentado durante as aulas.
 
-# PASSO 3
+## Objetivo do projeto
 
---> Instalar o Express para gerenciar as requisições, rotas e URLs, entre outras funcionalidades. - comando: npm i express
+O objetivo deste projeto foi praticar conceitos de desenvolvimento back-end, incluindo:
 
-# PASSO 4
+- Criação de uma API REST
+- Organização de rotas e controllers
+- Persistência de dados
+- Integração com banco de dados MySQL
+- Autenticação de usuários
+- Validação de informações
+- Criptografia de senhas
+- Uso de migrations
+- Paginação de resultados
 
---> Instalar pacotes de suporte para o TypeScript - comandos: npm i --save-dev @types/express
-npm i --save-dev @types/node
+## Funcionalidades
 
-# PASSO 5
+- Autenticação de usuários
+- Geração e validação de token JWT
+- Cadastro e gerenciamento de usuários
+- Criptografia de senhas
+- Recuperação de senha por e-mail
+- CRUD de produtos
+- CRUD de categorias de produtos
+- CRUD de situações de produtos
+- Paginação de resultados
+- Validação dos dados recebidos
+- Verificação de registros duplicados
+- Geração de slug para produtos
+- Migrations para criação e atualização das tabelas
+- Seeds para inserção de dados iniciais
 
---> Instalar o compilador do TS - comando: npm i --save-dev ts-node
+## Tecnologias utilizadas
 
-# PASSO 6
+- Node.js
+- TypeScript
+- Express
+- TypeORM
+- MySQL
+- JSON Web Token
+- bcrypt
+- Yup
+- Nodemailer
+- Dotenv
+- CORS
+- Git e GitHub
 
---> Gerar o arquivo para configuração do TS. - comando: npx tsc --init
+## Organização do projeto
 
---> Configurar dois arquivos dentro do tsconfig.json
-"outDir": "dist",
-"rootDir": "src",
+```text
+src/
+├── controllers/    # Recebem e controlam as requisições
+├── entity/         # Representam as tabelas do banco de dados
+├── middlewares/    # Realizam verificações antes das requisições
+├── migration/      # Controlam alterações na estrutura do banco
+├── seeds/          # Inserem dados iniciais no banco
+├── services/       # Contêm serviços e regras reutilizáveis
+├── data-source.ts  # Configuração da conexão com o banco
+└── index.ts        # Inicialização da aplicação
+```
 
-# PASSO 7
+## Principais rotas
 
---> Importar a biblioteca do express - comando: import express, {type Request, type Response} from 'express';
+### Autenticação
 
-# PASSO 8
+| Método | Rota | Descrição |
+|---|---|---|
+| POST | `/` | Realiza o login |
+| GET | `/validate-token` | Valida o token JWT |
+| POST | `/new-users` | Cadastra um novo usuário |
+| POST | `/recover-password` | Solicita a recuperação de senha |
+| POST | `/validate-recover-password` | Valida a chave de recuperação |
+| PUT | `/update-password` | Atualiza a senha do usuário |
 
---> Compilar o arquivo tsc - comando: npx tsc
+### Usuários
 
---> criar a aplicação (const app = express) e rota principal: app.get('/', (req: Request, res: Response) => {res.send('Olá, mundo!');})
+| Método | Rota | Descrição |
+|---|---|---|
+| POST | `/usuario` | Cadastra um usuário |
+| GET | `/usuario` | Lista os usuários |
+| GET | `/usuario/:id` | Busca um usuário pelo ID |
+| PUT | `/usuario/:id` | Atualiza um usuário |
+| DELETE | `/usuario/:id` | Remove um usuário |
 
---> iniciar o servidor - comando: node dist/index.js
+### Produtos
 
-# PASSO 9
+| Método | Rota | Descrição |
+|---|---|---|
+| POST | `/produto` | Cadastra um produto |
+| GET | `/produto` | Lista os produtos |
+| GET | `/produto/:id` | Busca um produto pelo ID |
+| PUT | `/produto/:id` | Atualiza um produto |
+| DELETE | `/produto/:id` | Remove um produto |
 
---> Automatizar a execução do servidor - comando:
-"build": "tsc",
-"start": "node dist/index.js",
-"watch": "tsc --watch",
-"start:watch": "npm run watch & node --dist/index.js"
+### Categorias de produtos
 
-# PASSO 10
+| Método | Rota | Descrição |
+|---|---|---|
+| POST | `/categoriaproduto` | Cadastra uma categoria |
+| GET | `/categoriaproduto` | Lista as categorias |
+| GET | `/categoriaproduto/:id` | Busca uma categoria pelo ID |
+| PUT | `/categoriaproduto/:id` | Atualiza uma categoria |
+| DELETE | `/categoriaproduto/:id` | Remove uma categoria |
 
---> Instalar uma dependencia para operacionalizar o processo simultaneo. - comando: npm i --save-dev concurrently
+### Situações de produtos
 
---> Atualizar o script do tsconfig para:
-"start:watch": "concurrently \"npm run watch\" \"node --dist/index.js\""
+| Método | Rota | Descrição |
+|---|---|---|
+| POST | `/situacaoproduto` | Cadastra uma situação |
+| GET | `/situacaoproduto` | Lista as situações |
+| GET | `/situacaoproduto/:id` | Busca uma situação pelo ID |
+| PUT | `/situacaoproduto/:id` | Atualiza uma situação |
+| DELETE | `/situacaoproduto/:id` | Remove uma situação |
 
-# IMPORTANTE:
+## Como executar o projeto
 
-Foi necessário alterar o script "dev" para "node --loader ts-node/esm src/index.ts", devido ao fato de que o Node.js (nas versões mais recentes) não reconhece nativamente a extensão .ts quando o projeto está configurado como ES Modules ("type": "module"). O uso do --loader serve para "ensinar" o Node a interpretar o TypeScript em tempo de execução.
+### Pré-requisitos
 
-Também foi necessário adaptar o script de desenvolvimento porque o Node 22 exige um loader específico para trabalhar com ES Modules e TypeScript simultaneamente.
+Antes de começar, tenha instalado:
 
-# PASSO 11
+- Node.js
+- MySQL
+- Git
 
---> Criar a pasta "controllers" dentro da src;
---> na pasta, criar o arquivo "login.ts" e replicar o mesmo código do index.ts (alterando app para router).
---> dentro do index.ts alteramos as rotas e incluimos o controller:
-import login from "./controllers/login.js";
-import {log} from "console";
-app.use('/', login);
+### 1. Clone o repositório
 
-# FIM DA PARTE 1
+```bash
+git clone https://github.com/Ksrluana/api-rest.git
+```
 
-# PASSO 12
+### 2. Entre na pasta do projeto
 
---> Instalar a MYSQL.
---> configurar o MYSQL dentro do VSCODE pelo comando: "mysql -h localhost -u root -p"
+```bash
+cd api-rest
+```
 
-# PASSO 13
+### 3. Instale as dependências
 
---> criar uma Query no banco de dados: CREATE DATABASE nodeapi CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
---> para sair do banco, só digitar EXIT.
+```bash
+npm install
+```
 
-# PASSO 14
+### 4. Crie o banco de dados
 
---> Instalar as dependências para conectar o Node.js (TS) com o banco de dados.
---> Instalar as seguintes bibliotecas:
+Abra o MySQL e execute:
 
-1. npm install typeorm --save
-2. npm install reflect-metadata --save
-3. npm install mysql2
+```sql
+CREATE DATABASE IF NOT EXISTS nodeapi
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+```
 
-# PASSO 15
+Esse comando cria um banco chamado `nodeapi`.
 
---> adicionar o arquivo data-source.ts dentro da pasta SRC;
---> copiar o código do site TypeORM e colar no data-source;
---> fazer as seguintes inclusões/alterações:
+### 5. Configure as variáveis de ambiente
 
-1.importar a biblioteca: import "reflect-metadata";
-2.importar o datasource: import {DataSource} from "typeorm";
-3.alterar informações do banco, para o que estamos usando.
+Crie um arquivo chamado `.env` na raiz do projeto:
 
-# COMANDO PARA INICIALIZAR O SERVIDOR:
+```env
+DB_DIALECT=mysql
+DB_HOST=localhost
+DB_PORT=3306
+DB_DATABASE=nodeapi
+DB_USERNAME=root
+DB_PASSWORD=sua_senha
 
---> npm run dev
+PORT=8080
+JWT_SECRET=coloque_uma_chave_secreta
 
-# PASSO 16
+EMAIL_HOST=
+EMAIL_PORT=
+EMAIL_USER=
+EMAIL_PASS=
+EMAIL_FROM=
+EMAIL_ADM=
 
-Instalar as variaveis de ambiente:
+APP=API REST
+```
 
-1. npm i dotenv --save
-2. npm i --save-dev @types/dotenv
+> O arquivo `.env` contém informações particulares e não deve ser publicado no GitHub.
 
-# PASSO 17
+### 6. Compile o projeto
 
---> criar o arquivo .env e configurar as informações do banco.
---> no arquivo index.ts fazer as importações do env.
---> atualizar as rotas das portas no data-sour ces.
+```bash
+npm run build
+```
 
-# PASSO 18
+### 7. Execute as migrations
 
-npx typeorm migration:create src/migration/CreateSituationsTable
-
-npx typeorm migration:create src/migration/CreateUsersTable
-
+```bash
 npx typeorm migration:run -d dist/data-source.js
+```
 
-node dist/run-seeds.js
+As migrations criam as tabelas necessárias dentro do banco de dados.
 
-# PASSO 19
+### 8. Inicie a aplicação
 
---> vamos vincular um validador de formulários
+```bash
+npm run dev
+```
 
-- npm i yup
+A API será executada localmente em:
 
---> vamos vincular ao código TypeScript
+```text
+http://localhost:8080
+```
 
----
+## Paginação
 
-| const schema = yup.object().shape({
-| nameSituation: yup
-| .string()
-| .required("O campo nome é obrigatório!")
-| .min(3, "O campo nome deve conter no mínimo 3 caracteres!"),
-| });
-| await schema.validate(req.body, { abortEarly: false });
+As rotas de listagem podem receber parâmetros de paginação.
 
----
+Exemplo:
+
+```text
+GET /produto?page=1&limit=10
+```
+
+Nesse exemplo:
+
+- `page=1` representa a primeira página
+- `limit=10` limita o resultado a dez registros
+
+## Autenticação
+
+As rotas protegidas utilizam token JWT.
+
+O token deve ser enviado no cabeçalho da requisição:
+
+```text
+Authorization: Bearer SEU_TOKEN
+```
+
+## Aprendizados
+
+Durante o desenvolvimento deste projeto, foram praticados conceitos como:
+
+- Funcionamento de uma API REST
+- Requisições HTTP
+- Criação de rotas
+- Controllers e entidades
+- Integração com MySQL
+- Mapeamento de dados com TypeORM
+- Autenticação com JWT
+- Criptografia de senhas
+- Validação de dados
+- Variáveis de ambiente
+- Migrations e seeds
+- Organização de um projeto back-end
+
+## Melhorias futuras
+
+- Adicionar testes automatizados
+- Documentar a API com Swagger ou OpenAPI
+- Criar um tratamento global de erros
+- Padronizar as respostas da API
+- Adicionar Docker
+- Publicar a API em um serviço de hospedagem
+- Criar uma aplicação front-end para consumir a API
+
+## Desenvolvimento
+
+Projeto implementado individualmente por Luana Kesia como atividade acadêmica guiada.
+
+O desenvolvimento acompanhou as aulas do professor Adriano Rodrigues Baião, com o objetivo de praticar a construção de APIs REST, autenticação, validação de dados e persistência em banco de dados.
+
+## Origem e créditos
+
+Este projeto foi desenvolvido acompanhando as videoaulas e orientações do professor Adriano Rodrigues Baião.
+
+A estrutura inicial, as funcionalidades e as etapas de implementação seguiram o conteúdo apresentado durante as aulas.
+
+[Canal do professor Adriano Rodrigues Baião](https://www.youtube.com/@adrianobaiao1266/playlists)
